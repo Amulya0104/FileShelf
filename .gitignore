@@ -1,0 +1,12 @@
+# Python
+.venv/
+api/.venv/
+api/__pycache__/
+api/local.settings.json
+
+# Frontend
+node_modules/
+
+# Editor files
+.vscode/
+.DS_Store

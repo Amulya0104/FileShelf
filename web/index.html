@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A simple personal document organizer." />
+    <title>FileShelf</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header>
+        <a class="brand" href="#">File<span>Shelf</span></a>
+        <p>Your documents, in one calm place.</p>
+      </header>
+
+      <section class="intro">
+        <div>
+          <p class="eyebrow">PERSONAL DOCUMENT LIBRARY</p>
+          <h1>Keep important files easy to find.</h1>
+          <p class="lede">Upload documents, add a simple label, and come back to them when you need them.</p>
+        </div>
+        <button class="primary-button" id="openUpload">Upload document <span>+</span></button>
+      </section>
+
+      <section class="toolbar" aria-label="Document controls">
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="Search documents" />
+        </label>
+        <select id="tagFilter" aria-label="Filter by tag">
+          <option value="">All categories</option>
+        </select>
+        <p id="documentCount" aria-live="polite"></p>
+      </section>
+
+      <section id="documentGrid" class="document-grid" aria-live="polite"></section>
+      <section id="emptyState" class="empty-state" hidden>
+        <div class="empty-icon">⌑</div>
+        <h2>No documents here yet.</h2>
+        <p>Upload a PDF, image, or text file to start your shelf.</p>
+        <button class="secondary-button" id="emptyUpload">Upload your first file</button>
+      </section>
+    </main>
+
+    <dialog id="uploadDialog">
+      <form id="uploadForm" method="dialog">
+        <div class="dialog-heading">
+          <div><p class="eyebrow">NEW DOCUMENT</p><h2>Add to your shelf</h2></div>
+          <button class="close-button" type="button" id="closeUpload" aria-label="Close">×</button>
+        </div>
+        <label class="file-drop" id="dropZone">
+          <input id="fileInput" name="file" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.txt" required />
+          <span class="upload-icon">↑</span>
+          <strong id="fileLabel">Choose a file or drop it here</strong>
+          <small>PDF, PNG, JPG, WEBP or TXT · up to 10 MB</small>
+        </label>
+        <div class="field-row">
+          <label>Title<input id="titleInput" name="title" maxlength="120" placeholder="e.g. Rental agreement" /></label>
+          <label>Category<input id="tagInput" name="tag" maxlength="40" placeholder="e.g. Personal" /></label>
+        </div>
+        <p class="form-message" id="formMessage" aria-live="polite"></p>
+        <button class="primary-button full-width" id="submitUpload" type="submit">Upload document</button>
+      </form>
+    </dialog>
+
+    <template id="documentTemplate">
+      <article class="document-card">
+        <div class="file-mark"></div>
+        <div class="card-content">
+          <p class="tag"></p>
+          <h2></h2>
+          <p class="details"></p>
+          <div class="card-actions">
+            <a class="open-link" target="_blank" rel="noreferrer">Open</a>
+            <button class="delete-button">Remove</button>
+          </div>
+        </div>
+      </article>
+    </template>
+    <script src="app.js"></script>
+  </body>
+</html>
